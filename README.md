@@ -1,4 +1,4 @@
-# Architecture Knowledge Factory (AKF) — MCP Setup Guide
+[# Architecture Knowledge Factory (AKF) — MCP Setup Guide
 
 Connect your AI coding assistant to the **AKF MCP Server** to access production architecture contracts, guardrails, verification scenarios, and UI/UX design rules directly inside your workflow.
 
@@ -153,3 +153,4 @@ You should see **5 AKF tools** ready to use.
 ## Support
 
 If you need a license renewal or run into setup issues, reply directly to your AKF invite email.
+](https://akf-mcp-server.ahmedemad3.workers.dev)

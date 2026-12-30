@@ -60,6 +60,46 @@ Stops AI from generating generic purple-gradient templates. AKF locks your `toke
 
 ---
 
+## 🎯 ماذا يقدم AKF فعلياً؟ (المشكلة والحل)
+
+### 1. 🏗️ بناء أنظمة إنتاجية من الصفر (من الفكرة إلى كود موثّق)
+* **المشكلة:** لما تطلب من الـ AI يبني سيستم من الصفر، بيخمّن شكل الـ Database ويفوّت الـ Trade-offs والـ Edge Cases، فتلاقي الملفات متناقضة والسيستم بيتفكك أول ما يكبر.
+* **الحل مع AKF:** بتديله فكرة المشروع في سطرين، فيختار المكونات اللي محتاجها بالظبط، ويمشي معاك في قرارات معمارية واضحة (`[A]/[B]/[C]`)، ويولّد Blueprint متكامل بدون تناقض يشمل: `SCHEMA.sql` جاهز للتنفيذ، عقد `API.yaml`، مستندات `SAD.md` و `BRD.md` و `User Journeys`، وأكتر من `1,002` سيناريو اختبار (`TC-*`) مع خطة Sprints واضحة.
+
+### 2. 🔬 فحص وإنقاذ المشاريع القائمة (Brownfield X-Ray)
+* **المشكلة:** لما يكون عندك ريبو شغال بالفعل (أو مشروع اتبنى بـ Vibe Coding) وعايز تعرف مشاكله قبل ما يقع، مراجعة الـ AI العادية بتكون سطحية ومليانة كلام عام من غير أدلة.
+* **الحل مع AKF:** بدون ما يلمس سطر كود واحد، بيفحص الريبو بالكامل ويلقط الثغرات المعمارية والأمنية ومشاكل التزامن بدليل صريح (`file:line`)، ويطلعلك توصيف للوضع الحالي (`SAD.md`) وخطة إصلاح مقسّمة على Sprints بدون ما تكسر حاجة شغالة.
+
+### 3. 🧩 دمج مكون واحد داخل مشروع قائم (Drop-In Modules)
+* **المشكلة:** لو عندك سيستم شغال وعايز تضيف فيه ميزة كبيرة زي الدفع أو الصلاحيات أو الإشعارات، الـ AI غالباً بيبوظ الـ Stack الموجود أو يضيف حاجات مش محتاجها.
+* **الحل مع AKF:** بيفحص الـ Stack الحالي بتاعك، يشيل أي حاجة مش لازماك، ويدمج المكون اللي اخترته بس بشكل نظيف ومتوافق مع كودك القائم.
+
+### 4. 🛡️ بوابة الأمان قبل الإطلاق (`GATE 4` — `GO / NO-GO`)
+* **المشكلة:** الأمان دايماً بيتأجل لآخر لحظة، ولما تسأل الـ AI يراجع الأمان بيديك نصايح عامة مش مربوطة بكودك الفعلي.
+* **الحل مع AKF:** قبل الـ Production، بيولّد `THREAT-MODEL.md` لمشروعك، ويفحص الـ Endpoints والـ Auth وإعدادات الـ Docker/CI ضد معايير الأمان (مع دمج تلقائي لـ Cloudflare `security-audit` لو متسطب عندك)، ويديك حكم نهائي واضح: **`GO`** أو **`NO-GO (BLOCKED)`**.
+
+### 5. ⚡ بوابة الأداء والاستعلامات قبل الإطلاق (`GATE 5` — `GO / NO-GO`)
+* **المشكلة:** السيستم بيبقى شغال زي الفل في الـ Demo على 10 صفوف ومستخدم واحد، وأول يوم Production بيقع بسبب استعلام بطيء أو غياب Index أو ضغط مستخدمين.
+* **الحل مع AKF:** بيثبّت معاك الأول حجم الضغط والـ SLA وحجم البيانات المتوقعة، ويطلعلك تقريرين منفصلين: تقرير Load Testing بسكربتات `k6`/`JMeter` جاهزة، وتقرير أداء Database بيفحص استعلامات الـ SQL والـ ORM ويكشف الاختناقات مع حكم نهائي **`GO / NO-GO`**.
+
+### 6. 🔄 تعديل القرارات المعمارية بعد الإطلاق (`akf_pivot_decision`)
+* **المشكلة:** بعد شهرين من الإطلاق البيزنس بيتغير وتحتاج تعدّل قرار أساسي؛ لو طلبت من الـ AI يعدّله مباشرة هيعمل Architecture Drift، التوثيق هيبقى قديم، وممكن يكسر الـ Production أو يطرد المستخدمين.
+* **الحل مع AKF:** بيقرأ قراراتك المقفولة أوتوماتيك، يحسب نطاق التأثير الكامل (**Blast Radius**) على الداتابيز والـ API والأمان والاختبارات، ويكتبلك خطة ترحيل آمنة بدون Downtime في `/doc/PIVOT-MIGRATION-PLAN.md`، ويقف عند `HARD STOP` لحد ما توافق.
+
+### 7. 🏛️ حارس المعمارية الآلي مع كل PR (`Executable Architecture Fitness CI`)
+* **المشكلة:** حتى لو بنيت مشروع نضيف 100%، بعد كام شهر أي تعديل يدوي مستعجل أو ديفلوبر جديد ممكن يكسر قواعد المعمارية والأمان في الـ PR من غير ما حد ياخد باله.
+* **الحل مع AKF:** في `Sprint 0` بيولّد حارس آلي محلي داخل ريبو مشروعك (بدون توكنز وبدون اعتماد على سيرفرات خارجية) بيشتغل مع كل Pull Request ويرفض أي تعديل يكسر الـ Guardrails أو الـ RLS أو عقد الـ API أو يمسح اختبارات مطلوبة.
+
+### 8. 🎨 واجهات Frontend و Mobile بدون AI Slop
+* **المشكلة:** الـ AI لما بيبني واجهات بيطلّع قوالب مكررة وشكلها بدائي، وبينسى دعم العربي (RTL/LTR) وحالات التحميل والأخطاء.
+* **الحل مع AKF:** بيثبّت نظام تصميم متماسك (`tokens.css` + 12 UI Primitives) بتصميم مناسب لمجال مشروعك، مع دعم كامل للعربي والإنجليزي وحالات الشاشة الأربعة ومعايير أمان الموبايل والـ PWA.
+
+### 9. 🚦 تنفيذ محكوم بالـ Sprints (بدون AI فالت)
+* **المشكلة:** لما تسيب الـ AI يشتغل براحته بيهلوس من كتر الملفات في الـ Context، ويجري يعدّل حاجات من غير ما يرجعلك.
+* **الحل مع AKF:** بيحمّل مواصفات خفيفة (`< 8 KB` — مكون واحد في كل مرة)، ويقف عند نقاط مراجعة إجبارية (`HARD STOP`)، وفي نهاية كل Sprint بيديك قايمة تحقق واضحة (`[A]/[B]/[C]/[D]/[E]`) قبل ما ينقل على اللي بعده.
+
+---
+
 ## 📊 Vibe Coding vs. AKF Engine
 
 | Dimension | Standard AI / Vibe Coding | 🏭 Architecture Knowledge Factory (AKF v4.3.0) |
@@ -220,53 +260,74 @@ You should see **7 AKF tools** (`akf_start_selection`, `akf_get_discovery`, `akf
 
 ## Part 2: Ready-to-Use Prompts (Copy-Paste for Every Mode & Gate)
 
-You don't need to remember internal tool names. Copy any of these natural prompts to trigger the exact AKF workflow:
+You don't need to remember internal tool names. Copy any of these natural prompts (in **English** or **Arabic**) to trigger the exact AKF workflow:
 
 ### 1. 🟢 Start a New Project from Scratch (Gates 0 → 3)
-> `Use AKF to start a new project: [describe your SaaS / platform idea, stack, and key features]. Select the required components, propose any Slot 22+ custom subsystems, and stop at Hard Stop 0 for my confirmation.`
+* **English:**
+  > `Use AKF to start a new project: [describe your SaaS / platform idea, stack, and key features]. Select the required components, propose any Slot 22+ custom subsystems, and stop at Hard Stop 0 for my confirmation.`
+* **العربية:**
+  > `استخدم AKF عشان نبدأ مشروع جديد: [اوصف فكرة المشروع والـ Stack وأهم المميزات]. اختار المكونات المطلوبة واقترح أي مكونات مخصصة (Slot 22+)، وقف عند Hard Stop 0 عشان أراجع وأوافق.`
 
 *(Built-in MCP Prompt shortcut: `/akf-new-project`)*
 
 ---
 
 ### 2. 🔬 Audit an Existing Repository (Brownfield X-Ray)
-> `Use AKF to inspect this existing repository, identify all architectural and security gaps against production standards with file:line evidence, and generate a zero-breaking-change remediation plan without modifying my code yet.`
+* **English:**
+  > `Use AKF to inspect this existing repository, identify all architectural and security gaps against production standards with file:line evidence, and generate a zero-breaking-change remediation plan without modifying my code yet.`
+* **العربية:**
+  > `استخدم AKF عشان تفحص الريبو الحالي ده، وتطلّع كل الفجوات المعمارية والأمنية مقارنة بمعايير الـ Production بأدلة file:line، وتعمل خطة إصلاح بدون كسر أي حاجة شغالة ومن غير ما تعدّل الكود دلوقتي.`
 
 *(Built-in MCP Prompt shortcut: `/akf-xray-repo`)*
 
 ---
 
 ### 3. 🧩 Add a Single Module to an Existing Project
-> `Use AKF to integrate ONLY component [03 - Payment Gateway] into my existing codebase. Scan my current stack first, run Gate 1 discovery for this component, and stop for my approval before writing code.`
+* **English:**
+  > `Use AKF to integrate ONLY component [03 - Payment Gateway] into my existing codebase. Scan my current stack first, run Gate 1 discovery for this component, and stop for my approval before writing code.`
+* **العربية:**
+  > `استخدم AKF عشان تدمج المكون [03 - Payment Gateway] فقط جوه مشروعي الحالي. افحص الـ Stack الموجود الأول، وشغّل أسئلة Gate 1 للمكون ده، وقف لحد ما أوافق قبل ما تكتب أي كود.`
 
 *(Built-in MCP Prompt shortcut: `/akf-legacy-component`)*
 
 ---
 
 ### 4. ⚙️ Execute & Verify a Sprint (Sprint Exit Gate)
-> `Start Sprint 1 for component 01. Load the AKF sprint contracts, implement strictly following 4-GUARDRAILS.md, and stop at the Sprint Verification Gate when done.`
->
-> **When AKF stops at `HARD STOP — SPRINT X VERIFICATION`, reply with one letter:**
-> - `[A]` — Run API & Headless integration tests (migrations, RLS, contract tests)
-> - `[B]` — Run Full Browser E2E tests (Playwright / Browser MCP + RTL/LTR checks)
-> - `[C]` — Skip verification and start Sprint X+1
-> - `[D]` — Run **Security Diff Review** on this sprint's `git diff`
-> - `[E]` — Run **GATE 5 Performance & Query Audit** (`k6`/`JMeter` + `EXPLAIN ANALYZE`)
+* **English:**
+  > `Start Sprint 1 for component 01. Load the AKF sprint contracts, implement strictly following 4-GUARDRAILS.md, and stop at the Sprint Verification Gate when done.`
+* **العربية:**
+  > `ابدأ Sprint 1 للمكون 01. حمّل عقود السبرينت من AKF، نفّذ الكود بالتزام كامل بـ 4-GUARDRAILS.md، وقف عند بوابة التحقق في نهاية السبرينت.`
+
+> **When AKF stops at `HARD STOP — SPRINT X VERIFICATION`, reply with one letter (لما يقف عند بوابة نهاية السبرينت رد بحرف واحد):**
+> - `[A]` — Run API & Headless integration tests (اختبارات الـ API والـ DB بدون متصفح)
+> - `[B]` — Run Full Browser E2E tests (اختبارات E2E بمتصفح فعلي + فحص RTL/LTR)
+> - `[C]` — Skip verification and start Sprint X+1 (تخطي والانتقال للسبرينت التالي)
+> - `[D]` — Run **Security Diff Review** on this sprint's `git diff` (فحص أمني لتعديلات السبرينت)
+> - `[E]` — Run **GATE 5 Performance & Query Audit** (فحص الأداء واستعلامات الداتابيز)
 
 ---
 
 ### 5. 🛡️ Pre-Release Security Audit (`GATE 4` — `GO / NO-GO`)
-> `This project is ready for release. Use AKF GATE 4 to run a comprehensive pre-release security audit, generate the Threat Model, check for critical/high vulnerabilities with file:line evidence, and give me a GO / NO-GO verdict.`
+* **English:**
+  > `This project is ready for release. Use AKF GATE 4 to run a comprehensive pre-release security audit, generate the Threat Model, check for critical/high vulnerabilities with file:line evidence, and give me a GO / NO-GO verdict.`
+* **العربية:**
+  > `المشروع جاهز للإطلاق. استخدم AKF GATE 4 عشان تعمل فحص أمني شامل قبل الـ Production، وتولّد الـ Threat Model، وتكشف الثغرات الحرجة والعالية بأدلة file:line، وتديني قرار نهائي GO أو NO-GO.`
 
 ---
 
 ### 6. ⚡ Pre-Production Performance & Query Audit (`GATE 5` — `GO / NO-GO`)
-> `Use AKF GATE 5 to audit this project's performance before production. Target baseline: 200 concurrent users (Peak RPS = 100), SLA: p95 < 250ms and Error Rate < 1%, expected data volumes: [e.g., users = 500,000, orders = 2,000,000]. Generate both GATE5-LOAD-TEST-REPORT.md and GATE5-DB-PERFORMANCE-REPORT.md without modifying code yet.`
+* **English:**
+  > `Use AKF GATE 5 to audit this project's performance before production. Target baseline: 200 concurrent users (Peak RPS = 100), SLA: p95 < 250ms and Error Rate < 1%, expected data volumes: [e.g., users = 500,000, orders = 2,000,000]. Generate both GATE5-LOAD-TEST-REPORT.md and GATE5-DB-PERFORMANCE-REPORT.md without modifying code yet.`
+* **العربية:**
+  > `استخدم AKF GATE 5 عشان تفحص أداء المشروع ده قبل الـ Production. عايزين نقيس على 200 مستخدم متزامن (Peak RPS = 100)، بـ SLA: p95 < 250ms و Error Rate < 1%، وبحجم بيانات متوقع: [مثلاً: users = 500,000 و orders = 2,000,000]. طلّعلي تقرير الـ Load Testing وتقرير أداء الـ Database بدون ما تعدّل الكود دلوقتي.`
 
 ---
 
 ### 7. 🔄 Change a Locked Architectural / Business Decision (`akf_pivot_decision`)
-> `We need to change our locked decision in Component [01 - Auth]: instead of [current approach], we want to move to [target approach, e.g., Redis token revocation + OAuth2/SSO] with zero downtime and zero user kickout. Use AKF akf_pivot_decision to calculate the Blast Radius, write /doc/PIVOT-MIGRATION-PLAN.md, and stop for my approval before editing any code.`
+* **English:**
+  > `We need to change our locked decision in Component [01 - Auth]: instead of [current approach], we want to move to [target approach, e.g., Redis token revocation + OAuth2/SSO] with zero downtime and zero user kickout. Use AKF akf_pivot_decision to calculate the Blast Radius, write /doc/PIVOT-MIGRATION-PLAN.md, and stop for my approval before editing any code.`
+* **العربية:**
+  > `عايزين نغيّر قرارنا في المكون [01 - Auth]: بدل [الوضع الحالي]، عايزين نتحوّل لـ [الوضع المطلوب، مثلاً: Redis Token Revocation + OAuth2/SSO] بدون Downtime وبدون ما نطرد المستخدمين الحاليين. استخدم AKF akf_pivot_decision عشان تحسبلي الـ Blast Radius وتكتب /doc/PIVOT-MIGRATION-PLAN.md وتقف لموافقتي قبل ما تعدّل أي كود.`
 
 ---
 

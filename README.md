@@ -1,8 +1,8 @@
-# 🏭 Architecture Knowledge Factory (AKF v4.2.1) — MCP Setup & Usage Guide
+# 🏭 Architecture Knowledge Factory (AKF v4.3.0) — MCP Setup & Usage Guide
 
 **Turn your AI coding assistant into a Principal Solution Architect.**
 
-AKF is an MCP-powered architecture engine that plugs directly into **Cursor, Claude Code, Antigravity, Codex, and OpenCode**. Instead of letting AI guess your database schema, skip security, or hallucinate generic UI, AKF injects battle-tested production blueprints, trade-off decisions, security guardrails, and verification gates at every step of your project.
+AKF is an MCP-powered architecture engine that plugs directly into **Cursor, Claude Code, Antigravity, Codex, and OpenCode**. Instead of letting AI guess your database schema, skip security, or hallucinate generic UI, AKF injects battle-tested production blueprints, trade-off decisions, security & performance gates, and living-architecture governance at every step of your project.
 
 ---
 
@@ -24,34 +24,56 @@ Point AKF at any existing repository—even legacy or vibe-coded apps. Without t
 ### 3. 🧩 Drop-In Enterprise Modules into Existing Apps
 Already have a working app and just need to add **Payments**, **Multi-Tenant RBAC**, **Notifications**, or an **Audit Trail**? AKF scans your current stack, prunes what you don't need, and integrates *only* that single module cleanly into your existing codebase.
 
-### 4. 🛡️ Pre-Release Security Gate (`GO / NO-GO` Verdict)
+### 4. 🛡️ Pre-Release Security Gate (`GATE 4` — `GO / NO-GO`)
 Before you ship to production, AKF runs **GATE 4**:
 - Auto-generates a **`THREAT-MODEL.md`** from your codebase
 - Audits every endpoint, auth flow, and Docker/CI config against production guardrails & OWASP API Top 10
 - Automatically integrates with **Cloudflare's `security-audit` skill** if installed locally (never auto-fetches without consent), or runs AKF's built-in security engine
 - Delivers a clear **`GO` or `NO-GO (BLOCKED)`** release verdict with smallest-effective fixes
 
-### 5. 🎨 Anti-AI-Slop Frontend & Mobile Architecture
+### 5. ⚡ Pre-Production Performance & Query Gate (`GATE 5` — `GO / NO-GO`)
+Stops apps that pass local demos from crashing on Day 1 of production traffic:
+- Locks 3 mandatory baseline metrics first: **Concurrent Users / Peak RPS**, **Target SLA** (`p95`, `p99`, error rate), and **Expected Table Volumes**
+- Generates **2 separate reports**:
+  - **`/doc/GATE5-LOAD-TEST-REPORT.md`:** Runnable **`k6` / `JMeter`** scripts derived from your real endpoints + SLA capacity projection & bottleneck proof (`file:line`)
+  - **`/doc/GATE5-DB-PERFORMANCE-REPORT.md`:** Audits both **Raw SQL** and **ORM queries** (Prisma, TypeORM, Mongoose, JPA) for `N+1`, unbounded `OFFSET`, missing covering indexes, and `Seq Scan` / `COLLSCAN` with `EXPLAIN ANALYZE` & non-blocking index fixes
+
+### 6. 🔄 Living Architecture Decision Pivot (`akf_pivot_decision`)
+When business requirements change months after launch, AKF prevents architecture drift and breaking changes:
+- Reads your locked decisions from `architecture/GATE2-ALIGNMENT-LOCK.md` (you don't need to remember question IDs)
+- Computes the full **Blast Radius Matrix** across `SCHEMA.sql`, `API.yaml`, `security_issues.md`, `test_scenarios.md`, `scripts/akf-fitness-check.mjs`, and source files
+- Writes **`/doc/PIVOT-MIGRATION-PLAN.md`** with a zero-downtime **Expand-and-Contract Migration Sprint** and instant rollback plan
+- Enforces **`HARD STOP — PIVOT APPROVAL`** before touching a single line of code
+
+### 7. 🏛️ Executable Architecture Fitness CI (`Sprint 0`)
+Protects your architecture against rot on every future Pull Request—with **zero tokens and zero external MCP calls in CI**:
+- Auto-generates local **`.github/workflows/akf-fitness.yml`** + **`scripts/akf-fitness-check.mjs`** derived strictly from your project's `/doc/*` contracts
+- Automatically blocks any PR that breaks active guardrails, drops RLS on `tenant_id`, introduces invalid OpenAPI specs, or removes required `TC-*` tests
+
+### 8. 🎨 Anti-AI-Slop Frontend & Mobile Architecture
 Stops AI from generating generic purple-gradient templates. AKF locks your `tokens.css`, 12 reusable UI primitives, domain-native layouts, full **RTL/LTR Arabic & English** support, 4-state async screens (loading/empty/error/success), and OWASP MASVS v2 Mobile/PWA security.
 
-### 6. 🚦 Guarded Sprint Execution (No Runaway AI)
+### 9. 🚦 Guarded Sprint Execution (No Runaway AI)
 - **Zero Context Bloat:** Lazy-loads compact `< 8 KB` specs (strictly 1 component per turn) so your AI stays sharp and cheap on tokens.
 - **Mandatory Human Checkpoints (`HARD STOP`):** The AI never jumps ahead without your approval.
-- **Sprint Exit Verification (`[A]/[B]/[C]/[D]`):** At the end of every sprint, AKF stops and lets you run API/Headless tests (`[A]`), Real Browser E2E (`[B]`), Skip (`[C]`), or a fast **Security Diff Review (`[D]`)**.
+- **Sprint Exit Verification (`[A]/[B]/[C]/[D]/[E]`):** At the end of every sprint, AKF stops and lets you run API/Headless tests (`[A]`), Real Browser E2E (`[B]`), Skip (`[C]`), **Security Diff Review (`[D]`)**, or **Performance & Query Audit (`[E]`)**.
 
 ---
 
 ## 📊 Vibe Coding vs. AKF Engine
 
-| Dimension | Standard AI / Vibe Coding | 🏭 Architecture Knowledge Factory (AKF) |
+| Dimension | Standard AI / Vibe Coding | 🏭 Architecture Knowledge Factory (AKF v4.3.0) |
 | :--- | :--- | :--- |
 | **Architecture** | Ad-hoc guesses; breaks under real traffic | **22 Production Components** + Custom `Slot 22+` synthesis |
 | **Context Window** | Dumps massive docs → hallucinations | **Lazy-Loaded `< 8 KB` Digests** (1 component/turn) |
 | **Existing Repos** | Surface-level code review | **Brownfield X-Ray** (`file:line` proof + Race Condition audit) |
 | **Security** | Generic advice after the fact | **GATE 4 Pre-Release Audit** (`GO / NO-GO` + Cloudflare Adapter) |
+| **Performance** | Works on 10 rows; crashes in prod | **GATE 5 Load & Query Gate** (`k6`/`JMeter` + `EXPLAIN ANALYZE`) |
+| **Post-Launch Pivots** | Edits random files → doc & schema drift | **`akf_pivot_decision`** (Blast Radius + Expand-and-Contract Plan) |
+| **PR Governance** | Architecture rots over time | **Local Fitness CI** (`.github/workflows/akf-fitness.yml`, 0 tokens) |
 | **Verification** | "Trust me, it works" | **1,002+ `TC-*` Scenarios** + `Evidence-Based Done` |
 
-> **Real-World Benchmark:** Tested cold on a popular open-source Node.js/Express boilerplate (`10k+` GitHub stars), AKF **Brownfield X-Ray** uncovered **44 verified production gaps** (`13 Critical`, `21 High`, `10 Medium`)—including plaintext DB tokens, silent production `500` errors, race conditions, and email-bombing vectors—with exact `file:line` evidence and a 5-sprint zero-breaking-change fix plan in under 3 minutes.
+> **Real-World Benchmark:** Tested cold on a popular open-source Node.js/Express boilerplate (`10k+` GitHub stars), AKF **Brownfield X-Ray** uncovered **44 verified production gaps** (`13 Critical`, `21 High`, `10 Medium`), and **GATE 5** caught **8 critical load & DB bottlenecks** (including a guaranteed MongoDB 32MB in-memory sort crash at 500k users and 2M-doc `COLLSCAN`) with runnable `k6` and `mongosh` scripts—all in read-only mode.
 
 ---
 
@@ -192,7 +214,7 @@ Save the file and restart OpenCode.
 Open a new chat in your AI client and ask:
 > `List the available AKF MCP tools and prompts.`
 
-You should see **6 AKF tools** (`akf_start_selection`, `akf_get_discovery`, `akf_get_orchestrator`, `akf_get_blueprint_digest`, `akf_get_sprint_contracts`, `akf_verify_sprint`) and **3 built-in prompts** (`akf-new-project`, `akf-legacy-component`, `akf-xray-repo`).
+You should see **7 AKF tools** (`akf_start_selection`, `akf_get_discovery`, `akf_get_orchestrator`, `akf_get_blueprint_digest`, `akf_get_sprint_contracts`, `akf_verify_sprint`, `akf_pivot_decision`) and **3 built-in prompts** (`akf-new-project`, `akf-legacy-component`, `akf-xray-repo`).
 
 ---
 
@@ -229,6 +251,7 @@ You don't need to remember internal tool names. Copy any of these natural prompt
 > - `[B]` — Run Full Browser E2E tests (Playwright / Browser MCP + RTL/LTR checks)
 > - `[C]` — Skip verification and start Sprint X+1
 > - `[D]` — Run **Security Diff Review** on this sprint's `git diff`
+> - `[E]` — Run **GATE 5 Performance & Query Audit** (`k6`/`JMeter` + `EXPLAIN ANALYZE`)
 
 ---
 
@@ -237,7 +260,17 @@ You don't need to remember internal tool names. Copy any of these natural prompt
 
 ---
 
-## Part 3: How the 6-Tool State Machine Works
+### 6. ⚡ Pre-Production Performance & Query Audit (`GATE 5` — `GO / NO-GO`)
+> `Use AKF GATE 5 to audit this project's performance before production. Target baseline: 200 concurrent users (Peak RPS = 100), SLA: p95 < 250ms and Error Rate < 1%, expected data volumes: [e.g., users = 500,000, orders = 2,000,000]. Generate both GATE5-LOAD-TEST-REPORT.md and GATE5-DB-PERFORMANCE-REPORT.md without modifying code yet.`
+
+---
+
+### 7. 🔄 Change a Locked Architectural / Business Decision (`akf_pivot_decision`)
+> `We need to change our locked decision in Component [01 - Auth]: instead of [current approach], we want to move to [target approach, e.g., Redis token revocation + OAuth2/SSO] with zero downtime and zero user kickout. Use AKF akf_pivot_decision to calculate the Blast Radius, write /doc/PIVOT-MIGRATION-PLAN.md, and stop for my approval before editing any code.`
+
+---
+
+## Part 3: How the 7-Tool State Machine Works
 
 ```text
 [STEP 1] akf_start_selection      ──▶ Select active components (01–22 + Slot 22+) OR route to Brownfield X-Ray
@@ -246,7 +279,7 @@ You don't need to remember internal tool names. Copy any of these natural prompt
 [STEP 2] akf_get_discovery        ──▶ GATE 1: Answer [A]/[B]/[C] trade-off questions (1 component/turn)
                 │
                 ▼
-[STEP 3] akf_get_orchestrator     ──▶ GATE 2 & 3: Load Principal Architect rules, 9+1 /doc schema & GATE 4 rules
+[STEP 3] akf_get_orchestrator     ──▶ GATE 2 & 3: Load Principal Architect rules, Sprint 0 Fitness CI, GATE 4 & GATE 5
                 │
                 ▼
 [STEP 4] akf_get_blueprint_digest ──▶ GATE 2: Pull compact <8KB digests (Invariants, ADRs, Endpoints, TC-* IDs)
@@ -256,16 +289,20 @@ You don't need to remember internal tool names. Copy any of these natural prompt
                 │
                 ▼
 [STEP 6] akf_verify_sprint        ──▶ Sprint Exit Gate: [A] API/Headless | [B] Browser E2E | [C] Skip
-                                                        [D] Security Diff Review (GATE 4) | mode: "xray"
+                                                        [D] Security Diff (GATE 4) | [E] Performance (GATE 5) | "xray"
+                │
+                ▼
+[STEP 7] akf_pivot_decision       ──▶ Post-Launch Pivot: Blast Radius + /doc/PIVOT-MIGRATION-PLAN.md + HARD STOP
 ```
 
 ---
 
 ## Best Practices
 1. **Always start with `akf_start_selection`** (or a built-in prompt) so the AI loads the Gate State Machine.
-2. **Respect the 1-component-per-call rule** on `akf_get_discovery`, `akf_get_blueprint_digest`, `akf_get_sprint_contracts`, and `akf_verify_sprint` to keep payloads `< 8 KB` and prevent hallucinations.
+2. **Respect the 1-component-per-call rule** on `akf_get_discovery`, `akf_get_blueprint_digest`, `akf_get_sprint_contracts`, `akf_verify_sprint`, and `akf_pivot_decision` to keep payloads `< 8 KB` and prevent hallucinations.
 3. **Use the `files` filter during coding:** Pass `files: ["3-CONTRACTS.yaml", "4-GUARDRAILS.md"]` to `akf_get_sprint_contracts` when you only need contracts or guardrails.
-4. **Use a fresh chat for GATE 4 / X-Ray:** Running pre-release audits in a clean session prevents context anchoring and yields sharper, evidence-backed findings.
+4. **Use a fresh chat for GATE 4 / GATE 5 / X-Ray / Pivot:** Running audits or decision pivots in a clean session prevents context anchoring and yields sharper, evidence-backed findings.
+5. **Refresh your MCP connection after AKF upgrades:** Reload your IDE's MCP server list so newly released tools (like `akf_pivot_decision`) appear immediately.
 
 ---
 
@@ -277,6 +314,7 @@ You don't need to remember internal tool names. Copy any of these natural prompt
 | **`429 Daily trial quota reached`** | Daily quota for `trial_7d` keys has been reached. | Quota resets at **00:00 UTC**, or upgrade to a `monthly_30d` plan. |
 | **`429 Rate limit exceeded`** | More than 25 requests in 1 minute. | Wait 60 seconds and retry. |
 | **Invalid URL / Connection failed** | Missing `https://` or wrong JSON key (`url` vs `serverUrl`). | Confirm the exact key name for your client in Part 1 above. |
+| **New tool (`akf_pivot_decision`) not visible** | IDE cached the older MCP tool schema. | Restart your IDE or click **Refresh** in MCP settings. |
 
 ---
 
